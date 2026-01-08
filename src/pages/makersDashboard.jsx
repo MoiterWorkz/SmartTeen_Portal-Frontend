@@ -10,24 +10,10 @@ import {
 } from "lucide-react";
 import "../styles/styles.css";
 import logo from "../assets/logo.png";
-import Regulatoryconfiguration from "../components/regulatoryconfiguration";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import Productcreate from "../components/productcreate";
-import Partnercreate from "../components/partnercreate";
-import Maincheckerdashboard from "../components/maincheckerdashboard";
-import Infra from "../features/infra";
-import CustomerManagement from "../features/customerManagement/CustomerManagement";
-import Walletranscation from "../features/Walletoperation/Walletranscation";
-import ComplianceKYC from "../features/Compliance&KYC/Compliance&KYC";
-import Productperformance from "../features/productperformance/productperformance";
-import RiskManagement from "../features/riskManagement";
-import PartnerMangement from "../features/partnerManagement";
-import ReportsAndAnalytics from "../features/reportsAnalytics";
-import SystemSettings from "../features/systemSettings";
-import TransactionsAnalystics from "../features/TransactionsManagement/TransactionsAnalystics";
-import MerchantCreation from "../features/merchantCreation";
-
+import AdsCreate from "../features/SmartTeenz/AdsMain/AdsMain"
+import Dashboard from "../features/SmartTeenz/SmartTeenzDashboard";
 const mockData = [
   {
     module: "Dashboard",
@@ -60,14 +46,13 @@ export default function DashboardLayout() {
   const isMobile = window.innerWidth <= 768;
 
   const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
-
   useEffect(() => {
     const stored = localStorage.getItem("userData");
 
     if (stored) {
       try {
         const parsed = JSON.parse(stored);
-        // setModules(parsed?.moduleAccess || []);
+        setModules(parsed?.moduleAccess || []);
       } catch (err) {
         console.error("Invalid localStorage data", err);
       }
@@ -102,7 +87,7 @@ export default function DashboardLayout() {
       };
 
       await axios.post(
-        `${API_BASE_URL}/ums/api/UserManagement/user_logout`,
+        `${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/user_logout`,
         payload
       );
 
@@ -135,31 +120,10 @@ export default function DashboardLayout() {
     const isMobile = useIsMobile();
 
     const tabMap = {
-      0: <Maincheckerdashboard />,
-      1: <Maincheckerdashboard />,
-      "0-0": <CustomerManagement />,
-      "0-1": <Walletranscation />,
-      "0-2": <TransactionsAnalystics />,
-      "0-3": <ComplianceKYC />,
-      "0-4": <RiskManagement />,
-      "0-5": <Productperformance />,
-      "0-6": <PartnerMangement />,
-      "0-7": <ReportsAndAnalytics />,
-      "0-8": <SystemSettings />,
-
-      "1-0": <Regulatoryconfiguration />,
-      "1-1": <Productcreate />,
-      "1-2": <Partnercreate />,
-      "1-3": <MerchantCreation />,
+      0: <Dashboard />,
+      "0-0": <AdsCreate />,
     };
 
-    if (activeTab === "0-9") {
-      return !isMobile ? (
-        <div className="content content p-5 space-y-5">
-          <Infra />
-        </div>
-      ) : null;
-    }
 
     return (
       <div className="content content p-5 space-y-5">
@@ -206,9 +170,8 @@ export default function DashboardLayout() {
                 <div key={modIdx}>
                   <button
                     onClick={() => toggleDropdown(mod.module.trim(), tabKey)}
-                    className={`main-menu-list ${
-                      openDropdown === mod.module.trim() ? "active" : ""
-                    }`}
+                    className={`main-menu-list ${openDropdown === mod.module.trim() ? "active" : ""
+                      }`}
                   >
                     <LayoutGrid size={16} className="menu-icon" />
                     {!isCollapsed && (

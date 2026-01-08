@@ -12,30 +12,11 @@ import "../styles/styles.css";
 import logo from "../assets/logo.png";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import ProductApproval from "../components/productapproval";
-import EmployeeApproval from "../components/employeeapproval";
-import Maincheckerdashboard from "../components/maincheckerdashboard";
-import PartnerApproval from "../components/partnerapproval";
-import RiskManagement from "../features/riskManagement";
-import Infra from "../features/infra";
-import CustomerManagement from "../features/customerManagement/CustomerManagement";
-import ComplianceKYC from "../features/Compliance&KYC/Compliance&KYC";
-import Walletranscation from "../features/Walletoperation/Walletranscation";
-import Productperformance from "../features/productperformance/productperformance";
-import PartnerMangement from "../features/partnerManagement";
-import SystemSettings from "../features/systemSettings";
-import ReportsAndAnalytics from "../features/reportsAnalytics";
-import TransactionsAnalystics from "../features/TransactionsManagement/TransactionsAnalystics";
-import MerchantApproval from "../components/merchantapproval";
-import PartnerE_MoneyApprovalApproval from "../components/PartnerE-MoneyApproval";
 import Dashboard from "../features/SmartTeenz/SmartTeenzDashboard";
 import Advertisement from "../features/SmartTeenz/Advertisement";
-import Reports from "../features/SmartTeenz/Reports";
-import Alerts from "../features/SmartTeenz/Alerts";
-import KYCApproval from "../features/SmartTeenz/KYCApproval";
+import Reports from "../features/SmartTeenz/reports/index";
 import QuizManagement from "../features/SmartTeenz/QuizManagement";
 import Rewards from "../features/SmartTeenz/Rewards";
-import UserManagement from "../features/SmartTeenz/UserManagement";
 
 export default function CheckersDashboardLayout() {
   const [activeTab, setActiveTab] = useState("0");
@@ -89,7 +70,7 @@ export default function CheckersDashboardLayout() {
       };
 
       await axios.post(
-        `${API_BASE_URL}/ums/api/UserManagement/user_logout`,
+        `${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/user_logout`,
         payload
       );
 
@@ -118,45 +99,15 @@ export default function CheckersDashboardLayout() {
     return isMobile;
   };
   const renderContent = () => {
-    const isMobile = useIsMobile();
 
     const tabMap = {
-      0: <Maincheckerdashboard />,
-      1: <Maincheckerdashboard />,
-      2: <Maincheckerdashboard />,
-      "0-0": <CustomerManagement />,
-      "0-1": <Walletranscation />,
-      "0-2": <TransactionsAnalystics />,
-      "0-3": <ComplianceKYC />,
-      "0-4": <RiskManagement />,
-      "0-5": <Productperformance />,
-      "0-6": <PartnerMangement />,
-      "0-7": <ReportsAndAnalytics />,
-      "0-8": <SystemSettings />,
-      "1-0": <EmployeeApproval />,
-      "1-1": <ProductApproval />,
-      "1-2": <PartnerApproval />,
-      "1-3": <MerchantApproval />,
-      "1-4": <PartnerE_MoneyApprovalApproval />,
-      "1-5": <PartnerE_MoneyApprovalApproval />,
-      "1-6": <PartnerE_MoneyApprovalApproval />,
-      "2-0": <Dashboard />,
-      "2-1": <UserManagement />,
-      "2-2": <KYCApproval />,
-      "2-3": <Advertisement />,
-      "2-4": <QuizManagement />,
-      "2-5": <Rewards />,
-      "2-6": <Alerts />,
-      "2-7": <Reports />,
+      0: <Dashboard />,
+      "0-0": <Advertisement />,
+      "0-1": <QuizManagement />,
+      "0-2": <Rewards />,
+      "0-3": <Reports />,
     };
 
-    if (activeTab === "0-9") {
-      return !isMobile ? (
-        <div className="content p-5 space-y-5">
-          <Infra />
-        </div>
-      ) : null;
-    }
 
     return (
       <div className="content p-5 space-y-5">

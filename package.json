@@ -2,7 +2,7 @@
   "name": "tailwind-test-app",
   "version": "0.1.0",
   "private": true,
-  "homepage": "/MW-Prepaid",
+  "homepage": "/SmartTeenz-Admin",
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
@@ -25,6 +25,7 @@
     "react-select": "^5.10.2",
     "recharts": "^3.1.0",
     "uuid": "^13.0.0",
+    "xlsx": "^0.18.5",
     "zustand": "^5.0.8"
   },
   "devDependencies": {

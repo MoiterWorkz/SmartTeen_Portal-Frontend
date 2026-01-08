@@ -41,7 +41,7 @@ export const infraStatus = {
       usageCount: 3,
       endpoints: [
         {
-          url: "/ums/api/UserManagement/user_login",
+          url: "/str/api/SmartTeenAdminRegistrationService/user_login",
           usageCount: 3,
           isRunning: true,
         },

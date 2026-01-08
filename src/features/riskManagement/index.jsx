@@ -12,7 +12,7 @@ const RiskManagement = () => {
   const riskLevel = "Medium";
 
   const fetchData = async () => {
-    const res = await axios.get(`${API_BASE_URL}/fes/api/Export/partner-per`);
+    const res = await axios.get(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/partner-per`);
     const data = res.data;
     setRiskData(data);
   };

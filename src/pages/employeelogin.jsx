@@ -97,7 +97,7 @@ const Employeelogin = () => {
       // ✅ Save both tokens and start auto-refresh (and Swagger auth)
       saveAuthToken(accessToken, refreshToken);
       const response = await axios.post(
-        `${API_BASE_URL}/ums/api/UserManagement/user_login`,
+        `${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/user_login`,
         {
           username: formData.username,
           password: formData.password,

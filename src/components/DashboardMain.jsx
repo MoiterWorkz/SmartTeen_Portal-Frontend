@@ -40,7 +40,7 @@ const DashboardMain = ({ username }) => {
 
     const fetchProductData = async () => {
         try {
-            const res = await axios.get( `${API_BASE_URL}/fes/api/Export/product_export`);
+            const res = await axios.get( `${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/product_export`);
             const data = res.data || [];
             setProductData(data);
 
@@ -83,7 +83,7 @@ const DashboardMain = ({ username }) => {
 
     const fetchPendingCustomers = async () => {
         try {
-            const res = await axios.get( `${API_BASE_URL}/fes/api/Export/pending-customers`);
+            const res = await axios.get( `${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/pending-customers`);
             const newData = res.data || [];
             const prev = prevCustomersRef.current;
             const newlyAdded = newData.filter(item => !prev.some(p => p.id === item.id));
@@ -100,7 +100,7 @@ const DashboardMain = ({ username }) => {
 
     const fetchPendingEmployees = async () => {
         try {
-            const res = await axios.get( `${API_BASE_URL}/fes/api/Export/pending-employees`);
+            const res = await axios.get( `${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/pending-employees`);
             const newData = res.data || [];
             const prev = prevEmployeesRef.current;
             const newlyAdded = newData.filter(item => !prev.some(p => p.id === item.id));
@@ -115,7 +115,7 @@ const DashboardMain = ({ username }) => {
 
     const fetchUserTypes = async () => {
         try {
-            const res = await axios.get( `${API_BASE_URL}/fes/api/Export/usertypes`);
+            const res = await axios.get( `${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/usertypes`);
             const newData = res.data || [];
             const prev = prevUserTypesRef.current;
             const newlyAdded = newData.filter(item => !prev.some(p => p.id === item.id));

@@ -1,24 +1,11 @@
 import React, { useState, useEffect } from "react";
 import {
-  Shield,
-  Building2,
-  Badge,
-  Settings,
-  Monitor,
-  UserCog,
-  Users,
   LogOut,
   ChevronLeft,
   ChevronDown,
   ChevronUp,
   ChevronRight,
-  Wallet,
-  BarChart2,
-  FileCheck,
-  Activity,
-  FileText,
   LayoutGrid,
-  Database,
   LoaderCircle,
 } from "lucide-react";
 import "../styles/styles.css";
@@ -32,17 +19,6 @@ import EmployeeCreationForm from "../components/employeecreate";
 import Superuserdasboardcontent from "../components/superuserDashboardcontent";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import Infra from "../features/infra";
-import CustomerManagement from "../features/customerManagement/CustomerManagement";
-import ComplianceKYC from "../features/Compliance&KYC/Compliance&KYC";
-import Productperformance from "../features/productperformance/productperformance";
-import Walletranscation from "../features/Walletoperation/Walletranscation";
-import PartnerMangement from "../features/partnerManagement";
-import ReportsAndAnalytics from "../features/reportsAnalytics";
-import SystemSettings from "../features/systemSettings";
-import RiskManagement from "../features/riskManagement";
-import TransactionsAnalystics from "../features/TransactionsManagement/TransactionsAnalystics";
-import MerchantDiscountRateCreation from "../components/MerchantDiscountRateCreation";
 
 export default function DashboardLayout() {
   const [activeTab, setActiveTab] = useState("0");
@@ -102,7 +78,7 @@ export default function DashboardLayout() {
       };
 
       await axios.post(
-        `${API_BASE_URL}/ums/api/UserManagement/user_logout`,
+        `${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/user_logout`,
         payload
       );
 
@@ -130,33 +106,14 @@ export default function DashboardLayout() {
 
     const tabMap = {
       0: <Superuserdasboardcontent />,
-      1: <Superuserdasboardcontent />,
-      "0-0": <CustomerManagement />,
-      "0-1": <Walletranscation />,
-      "0-2": <TransactionsAnalystics />,
-      "0-3": <ComplianceKYC />,
-      "0-4": <RiskManagement />,
-      "0-5": <Productperformance />,
-      "0-6": <PartnerMangement />,
-      "0-7": <ReportsAndAnalytics />,
-      "0-8": <SystemSettings />,
-
-      "1-0": <DepartmentCreation onBack={() => setActiveTab("0")} />,
-      "1-1": <CreateDesignationForm onBack={() => setActiveTab("0")} />,
-      "1-2": <ModuleCreation onBack={() => setActiveTab("0")} />,
-      "1-3": <ScreenManagement onBack={() => setActiveTab("0")} />,
-      "1-4": <RoleAccessForm onBack={() => setActiveTab("0")} />,
-      "1-5": <EmployeeCreationForm onBack={() => setActiveTab("0")} />,
-      "1-6": <MerchantDiscountRateCreation onBack={() => setActiveTab("0")} />,
+      "0-0": <DepartmentCreation onBack={() => setActiveTab("0")} />,
+      "0-1": <CreateDesignationForm onBack={() => setActiveTab("0")} />,
+      "0-2": <ModuleCreation onBack={() => setActiveTab("0")} />,
+      "0-3": <ScreenManagement onBack={() => setActiveTab("0")} />,
+      "0-4": <RoleAccessForm onBack={() => setActiveTab("0")} />,
+      "0-5": <EmployeeCreationForm onBack={() => setActiveTab("0")} />,
     };
 
-    if (activeTab === "0-9") {
-      return !isMobile ? (
-        <div className="content p-5 space-y-5">
-          <Infra />
-        </div>
-      ) : null;
-    }
 
     return (
       <div className="content p-5 space-y-5">

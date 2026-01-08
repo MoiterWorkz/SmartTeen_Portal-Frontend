@@ -37,7 +37,7 @@ export default function ScreenManagement({ onBack }) {
 
   const fetchModules = async () => {
     try {
-      // const res = await axios.get(`${API_BASE_URL}/fes/api/Export/modules`);
+      // const res = await axios.get(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/modules`);
 
       const res = await getModuleData();
       setModules(res.data || []);

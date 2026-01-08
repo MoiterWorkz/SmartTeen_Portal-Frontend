@@ -113,31 +113,31 @@ const getRequest = async (endpoint) => {
 
 // ---------------POST METHOD--------------------
 export const DepartmentCreate = (payload) =>
-  postRequest(`${API_BASE_URL}/ums/api/UserManagement/department_create`, {
+  postRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/department_create`, {
     ...payload,
     logId: uuidv4(),
   });
 
 export const DesignationCreate = (payload) =>
-  postRequest(`${API_BASE_URL}/ums/api/UserManagement/designation_create`, {
+  postRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/designation_create`, {
     ...payload,
     logId: uuidv4(),
   });
 
 export const ModuleCreate = (payload) =>
-  postRequest(`${API_BASE_URL}/ums/api/UserManagement/module_create`, {
+  postRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/module_create`, {
     ...payload,
     logId: uuidv4(),
   });
 
 export const ScreenCreate = (payload) =>
-  postRequest(`${API_BASE_URL}/ums/api/UserManagement/screen_create`, {
+  postRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/screen_create`, {
     ...payload,
     logId: uuidv4(),
   });
 
 export const RoleCreate = (payload) =>
-  postRequest(`${API_BASE_URL}/ums/api/UserManagement/role-access/bulk`, {
+  postRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/role-access/bulk`, {
     ...payload,
     logId: uuidv4(),
   });
@@ -149,7 +149,7 @@ export const merchantOnboarding = (payload) =>
   });
 
 export const approveEmployeeAction = (payload) =>
-  postRequest(`/ums/api/UserManagement/ApproveEmployee`, {
+  postRequest(`/str/api/SmartTeenAdminRegistrationService/ApproveEmployee`, {
     ...payload,
     logId: uuidv4(),
   });
@@ -184,28 +184,37 @@ export const MerchantDiscountRateCreate = (payload) =>
   });
 
 //----------------PUT METHOD--------------------
+export const AdvertisementUpdate = (payload) =>
+  putRequest(
+    `${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/advertise_update`,
+    {
+      ...payload,
+      logId: uuidv4(),
+    }
+  );
+
 export const DepartmentUpdate = (payload) =>
-  putRequest(`${API_BASE_URL}/ums/api/UserManagement/department_update`, {
+  putRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/department_update`, {
     ...payload,
   });
 
 export const DesignationUpdate = (payload) =>
-  putRequest(`${API_BASE_URL}/ums/api/UserManagement/designation_update`, {
+  putRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/designation_update`, {
     ...payload,
   });
 
 export const ModuleUpdate = (payload) =>
-  putRequest(`${API_BASE_URL}/ums/api/UserManagement/module_update`, {
+  putRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/module_update`, {
     ...payload,
   });
 
 export const ScreenUpdate = (payload) =>
-  putRequest(`${API_BASE_URL}/ums/api/UserManagement/screen_update`, {
+  putRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/screen_update`, {
     ...payload,
   });
 
 export const RoleUpdate = (payload) =>
-  putRequest(`${API_BASE_URL}/ums/api/UserManagement/update-role-access/bulk`, {
+  putRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/update-role-access/bulk`, {
     ...payload,
   });
 
@@ -215,20 +224,22 @@ export const updateMerchantDetails = (payload) =>
     logId: uuidv4(),
   });
 // ---------------GET METHOD--------------------
+export const getAdvertisementsDashboard = () =>
+  getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/dashboard`);
 export const getDepartmentData = () =>
-  getRequest(`${API_BASE_URL}/fes/api/Export/simple-departments`);
+  getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/simple-departments`);
 
 export const getDesignationData = () =>
-  getRequest(`${API_BASE_URL}/fes/api/Export/designations`);
+  getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/designations`);
 
 export const getModuleData = () =>
-  getRequest(`${API_BASE_URL}/fes/api/Export/modules`);
+  getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/modules`);
 
 export const getScreenData = () =>
-  getRequest(`${API_BASE_URL}/fes/api/Export/screens`);
+  getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/screens`);
 
 export const getRolesData = () =>
-  getRequest(`${API_BASE_URL}/fes/api/Export/role-module-screen`);
+  getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/role-module-screen`);
 
 export const getMerchantDetails = () =>
   getRequest(`${path}/Product/viewOnboardedMerchants`);
@@ -237,63 +248,63 @@ export const getpartnerledgerData = (id) =>
   getRequest(`${API_BASE_URL}/pms/api/Partner/get-partnerledger/${id}`);
 
 export const getpartnerData = () =>
-  getRequest(`${API_BASE_URL}/fes/api/Export/partner_summary_export`);
+  getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/partner_summary_export`);
 
 export const getPendingEmployeeData = () =>
-  getRequest(`${API_BASE_URL}/fes/api/Export/pending-employees`);
+  getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/pending-employees`);
 
 export const getMerchantData = () =>
   getRequest(`${API_BASE_URL}/ps/api/Product/viewOnboardedMerchants`);
 
 export const getPendingProductData = () =>
-  getRequest(`${API_BASE_URL}/fes/api/Export/product_Config_export`);
+  getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/product_Config_export`);
 
 export const getPendingPartnerData = () =>
-  getRequest(`${API_BASE_URL}/fes/api/Export/partner_summary_export`);
+  getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/partner_summary_export`);
 
 export const getRegulatorData = () =>
-  getRequest(`${API_BASE_URL}/fes/api/Export/export_rbi_configuration`);
+  getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/export_rbi_configuration`);
 /** role**/
 
 export const getModulesScreens = () =>
-  getRequest(`${API_BASE_URL}/fes/api/Export/modules-screens`);
+  getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/modules-screens`);
 
 /** 🔹 Get all role-module-screen mappings */
 export const getAllRoles = () =>
-  getRequest(`${API_BASE_URL}/fes/api/Export/role-module-screen`);
+  getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/role-module-screen`);
 
 /** 🔹 Create a new role access (bulk create) */
 export const createRoleAccess = (payload) =>
-  postRequest(`${API_BASE_URL}/ums/api/UserManagement/role-access/bulk`, {
+  postRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/role-access/bulk`, {
     ...payload,
     logId: uuidv4(),
   });
 
 /** 🔹 Update an existing role */
 export const updateRoleAccess = (payload) =>
-  putRequest(`${API_BASE_URL}/ums/api/UserManagement/update-role-access/bulk`, {
+  putRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/update-role-access/bulk`, {
     ...payload,
     logId: payload.logId || uuidv4(),
   });
 /** 🔹 Get employee form dropdown data (departments, roles, employees, designations) */
 export const getEmployeeFormData = () =>
   Promise.all([
-    getRequest(`${API_BASE_URL}/fes/api/Export/simple-departments`),
-    getRequest(`${API_BASE_URL}/fes/api/Export/role-module-screen`),
-    getRequest(`${API_BASE_URL}/fes/api/Export/pending-employees`),
-    getRequest(`${API_BASE_URL}/fes/api/Export/designations`),
+    getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/simple-departments`),
+    getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/role-module-screen`),
+    getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/pending-employees`),
+    getRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/designations`),
   ]);
 
 /** 🔹 Create Employee */
 export const createEmployee = (payload) =>
-  postRequest(`${API_BASE_URL}/ums/api/UserManagement/createEmployee`, {
+  postRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/createEmployee`, {
     ...payload,
     logId: payload.logId || uuidv4(),
   });
 
 /** 🔹 Update Employee */
 export const updateEmployee = (payload) =>
-  putRequest(`${API_BASE_URL}/ums/api/UserManagement/updateEmployee`, {
+  putRequest(`${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/updateEmployee`, {
     ...payload,
     logId: payload.logId || uuidv4(),
   });
@@ -357,3 +368,14 @@ export const getPendingEmployees = () =>
 
 export const getMerchantDiscountRateData = () =>
   getRequest(`${API_BASE_URL}/ms/api/Merchant/GetMerchantDiscountRates`);
+
+
+/** 🔹 Create Advertisement */
+export const AdvertisementCreate = (payload) =>
+  postRequest(
+    `${API_BASE_URL}/str/api/SmartTeenAdminRegistrationService/advertise_create`,
+    {
+      ...payload,
+      logId: uuidv4(), // auto-generate logId
+    }
+  );

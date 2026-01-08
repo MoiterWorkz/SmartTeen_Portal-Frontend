@@ -27,7 +27,7 @@ function App() {
   });
   return (
     <>
-      <Router basename={"/MW-Prepaid"}>
+      <Router basename={"/SmartTeenz-Admin"}>
         <AppRoutes setRole={setRole} />
       </Router>
       <ThemeSwitcher />

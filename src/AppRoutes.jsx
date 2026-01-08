@@ -1,13 +1,11 @@
 import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 
-import Employeelogin from "./pages/employeelogin";
-import CustomerKYCForm from "./pages/CustomerKYCForm";
+import Employeelogin from "./pages/employeelogin"; 
 import ProtectedRoute from "./auth/ProtectedRoute";
 import MakersDashboard from "./pages/makersDashboard";
 import SuperuserDashboard from "./pages/superuserDashboard";
 import CheckersDashboardLayout from "./pages/checkersdashboard";
-import MerchantCreation from "./features/merchantCreation/index";
 
 function AppRoutes({ setRole }) {
   return (
@@ -42,14 +40,6 @@ function AppRoutes({ setRole }) {
         element={
           <ProtectedRoute allowedRoles={[1]}>
             <SuperuserDashboard />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/customer-On-boarding"
-        element={
-          <ProtectedRoute allowedRoles={[4]}>
-            <CustomerKYCForm />
           </ProtectedRoute>
         }
       />
