@@ -27,7 +27,7 @@ function App() {
   });
   return (
     <>
-      <Router basename={"/SmartTeenz-Admin"}>
+      <Router basename={"/Moiteenz-Admin"}>
         <AppRoutes setRole={setRole} />
       </Router>
       <ThemeSwitcher />
